@@ -164,6 +164,7 @@
     </ul>
     <p class="note" id="priceNote"></p>
     <a class="btn primary" id="buyMain" href="#" target="_blank" rel="noopener sponsored">클룩에서 주유패스 보기</a>
+    <a class="btn ghost" id="usjBtn" href="#" target="_blank" rel="noopener sponsored">오사카 유니버셜 스튜디오 이용권 보기</a>
   </section>
 
   <section class="card">
@@ -204,6 +205,7 @@ const CONFIG = {
   instagramUrl: "https://www.instagram.com/_nina.pick/",
   blogUrl: "https://blog.naver.com/cherrylove22",
   klookUrl: "https://3ha.in/r/972143",                   // 클룩 주유패스 제휴 링크
+  usjUrl: "https://3ha.in/r/997103",                     // 클룩 USJ 이용권 제휴 링크
   checkedAt: "2026-12-02",
   wonPerYen: 8.5,                                        // 환율 (100엔 = 850원) — 현장 결제 금액 환산용
   metroFare: 240,                                        // 시내 지하철 1회 (엔)
@@ -476,6 +478,7 @@ $("shareBtn").addEventListener("click", async () => {
 $("followHandle").textContent = CONFIG.instagramHandle;
 $("followBtn").href = CONFIG.instagramUrl;
 $("blogBtn").href = CONFIG.blogUrl;
+$("usjBtn").href = CONFIG.usjUrl;
 $("checkedAt").textContent = CONFIG.checkedAt;
 loadHash();
 if (!state.date) state.date = todayPlus(30);
