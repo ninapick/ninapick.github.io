@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여행 인플루언서 니나픽 계산기 | 오사카 주유패스 손익 계산</title>
+<meta name="description" content="가고 싶은 곳만 체크하면 오사카 주유패스가 이득인지 10초 만에 계산해 드려요. 여행 인플루언서 니나픽이 공식 정보로 만든 계산기.">
+<meta property="og:title" content="여행 인플루언서 니나픽 계산기 · 오사카 주유패스">
+<meta property="og:description" content="주유패스, 사면 이득일까 손해일까? 내 일정만 체크하면 10초 만에 계산 끝">
+<style>
+  :root {
+    --bg: #fff8f1;
+    --card: #ffffff;
+    --ink: #1f1a17;
+    --muted: #6f655d;
+    --line: #eadfd4;
+    --accent: #e8541e;
+    --accent-soft: #fde6da;
+    --good: #1f8a4c;
+    --good-soft: #def3e6;
+    --bad: #c4361b;
+    --bad-soft: #fbe1da;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .disclosure { text-align: center; font-size: 11px; color: var(--muted); padding: 8px 16px 0; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 8px 16px 140px; }
+  header { text-align: center; padding: 12px 0 8px; }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+  h1 { font-size: 26px; line-height: 1.3; margin: 12px 0 4px; letter-spacing: -0.02em; }
+  .lead { font-size: 19px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+  .step { font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+  h2 { font-size: 18px; margin: 0 0 12px; letter-spacing: -0.01em; }
+  .seg { display: flex; background: #f4ece4; border-radius: 12px; padding: 4px; }
+  .seg button { flex: 1; border: 0; background: transparent; padding: 10px 0; border-radius: 9px; font-size: 15px; font-weight: 700; color: var(--muted); cursor: pointer; font-family: inherit; }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  label.field { display: block; font-size: 14px; color: var(--muted); margin: 12px 0 6px; }
+  input[type="date"] { width: 100%; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-family: inherit; background: #fff; color: var(--ink); }
+  .daytag { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .area { margin-top: 14px; }
+  .area h3 { font-size: 14px; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+  .spot { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; cursor: pointer; user-select: none; }
+  .spot input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+  .spot .name { flex: 1; font-size: 15px; }
+  .spot .name small { display: block; color: var(--muted); font-size: 12px; }
+  .spot .name small.warn { color: var(--bad); }
+  .spot .price { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .spot.on { border-color: var(--accent); background: #fffaf7; }
+  .spot.off { opacity: .5; cursor: not-allowed; }
+  .hot { font-size: 11px; font-weight: 800; color: var(--accent); margin-left: 4px; }
+  .more { width: 100%; border: 1px dashed var(--line); background: transparent; padding: 10px; border-radius: 12px; color: var(--muted); font-size: 14px; cursor: pointer; font-family: inherit; }
+  .rides { display: flex; align-items: center; gap: 12px; }
+  .rides button { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 22px; cursor: pointer; color: var(--ink); }
+  .rides .num { font-size: 22px; font-weight: 800; min-width: 60px; text-align: center; }
+  .hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+  .result { border-width: 2px; }
+  .result.good { border-color: var(--good); background: var(--good-soft); }
+  .result.bad { border-color: var(--bad); background: var(--bad-soft); }
+  .result.empty { border-style: dashed; }
+  .verdict { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; margin: 2px 0 6px; }
+  .result.good .verdict { color: var(--good); }
+  .result.bad .verdict { color: var(--bad); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .compare div { background: rgba(255,255,255,.75); border-radius: 12px; padding: 10px 12px; }
+  .compare b { display: block; font-size: 18px; }
+  .compare span { font-size: 12px; color: var(--muted); }
+  .bar { height: 10px; background: rgba(0,0,0,.08); border-radius: 999px; overflow: hidden; margin-top: 12px; }
+  .bar i { display: block; height: 100%; background: var(--good); border-radius: 999px; transition: width .3s; }
+  .result.bad .bar i { background: var(--bad); }
+  .barlabel { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .tips { margin: 12px 0 0; padding-left: 18px; font-size: 14px; }
+  .tips li { margin-bottom: 4px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  td { padding: 10px 4px; border-bottom: 1px solid var(--line); }
+  td:last-child { text-align: right; font-weight: 700; }
+  .facts { margin: 12px 0 0; padding-left: 18px; font-size: 14px; }
+  .facts li { margin-bottom: 4px; }
+  .btn { display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 800; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; margin-top: 10px; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+  .btn.blog { background: #03c75a; color: #fff; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .follow { text-align: center; }
+  .follow p { margin: 0 0 4px; font-size: 15px; }
+  .follow strong { font-size: 18px; }
+
+  .sticky { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.96); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); backdrop-filter: blur(6px); }
+  .sticky .in { max-width: 520px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .sticky .txt { flex: 1; font-size: 14px; font-weight: 800; }
+  .sticky .txt small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+  .sticky a { background: var(--accent); color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 800; white-space: nowrap; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="disclosure">아래 링크를 통해 클릭시 수수료를 받습니다</div>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">오사카 주유패스 편</span>
+    <h1>여행 인플루언서<br>니나픽 계산기</h1>
+    <p class="lead">주유패스, 사면 이득일까 손해일까?</p>
+    <p class="sub">가고 싶은 곳만 체크하면 10초 만에 계산해 드려요</p>
+  </header>
+
+  <section class="card">
+    <div class="step">STEP 1</div>
+    <h2>며칠권을 생각 중이세요?</h2>
+    <div class="seg" id="daysSeg">
+      <button type="button" data-days="1" aria-pressed="true">1일권</button>
+      <button type="button" data-days="2" aria-pressed="false">2일권 (연속 2일)</button>
+    </div>
+    <label class="field" for="date">패스 쓰는 첫날</label>
+    <input type="date" id="date">
+    <div class="daytag" id="dayTag"></div>
+  </section>
+
+  <section class="card">
+    <div class="step">STEP 2</div>
+    <h2>가고 싶은 곳을 체크하세요</h2>
+    <p class="hint" style="margin-top:-4px">선택한 날짜에 쉬는 시설은 자동으로 꺼져요. 한 시설은 패스 기간 중 1번만 무료예요.</p>
+    <div id="spots"></div>
+    <button type="button" class="more" id="moreBtn">덜 유명한 시설도 보기 ▾</button>
+  </section>
+
+  <section class="card">
+    <div class="step">STEP 3</div>
+    <h2>하루에 지하철 몇 번 탈 것 같아요?</h2>
+    <div class="rides">
+      <button type="button" id="ridesMinus" aria-label="줄이기">−</button>
+      <div class="num" id="ridesNum">4번</div>
+      <button type="button" id="ridesPlus" aria-label="늘리기">+</button>
+    </div>
+    <p class="hint">숙소 → 관광지 → 관광지 → 숙소면 보통 하루 4번이에요. 난바↔우메다 같은 시내 이동은 1회 ¥240 정도예요.</p>
+  </section>
+
+  <section class="card result empty" id="result">
+    <div class="step">결과</div>
+    <div class="verdict" id="verdict">가고 싶은 곳을 체크하면<br>바로 계산돼요</div>
+    <div id="detail"></div>
+  </section>
+
+  <section class="card">
+    <h2>주유패스 가격</h2>
+    <table id="priceTable"></table>
+    <ul class="facts">
+      <li><b>어린이용 패스는 없어요.</b> 아이도 성인 패스를 사야 해요</li>
+      <li>2일권은 <b>연속된 2일</b>만 쓸 수 있어요</li>
+      <li>오사카 시내 구간의 지하철·버스·사철이 포함돼요. <b>JR과 USJ 입장은 포함되지 않아요</b></li>
+      <li>사철의 좌석 지정 특급(라피트 등)은 추가 요금이 필요해요</li>
+    </ul>
+    <p class="note" id="priceNote"></p>
+    <a class="btn primary" id="buyMain" href="#" target="_blank" rel="noopener sponsored">클룩에서 주유패스 보기</a>
+  </section>
+
+  <section class="card">
+    <h2>결과를 친구랑 공유하세요</h2>
+    <p class="hint" style="margin-top:0">같이 가는 친구에게 보내면 체크한 일정 그대로 열려요.</p>
+    <button type="button" class="btn primary" id="shareBtn">결과 링크 공유하기</button>
+  </section>
+
+  <section class="card follow">
+    <p>오사카 일정 짜는 중이라면</p>
+    <strong id="followHandle"></strong>
+    <p class="hint">숙소 위치·근교 당일치기 계산기도 곧 나와요</p>
+    <a class="btn ghost" id="followBtn" href="#" target="_blank" rel="noopener">인스타그램 팔로우하기</a>
+    <a class="btn blog" id="blogBtn" href="#" target="_blank" rel="noopener">니나픽 블로그로 더 자세한 여행후기 보러가기!</a>
+  </section>
+
+  <footer>
+    정보 확인일 <span id="checkedAt"></span> · 시설 정가·운영 정보는 오사카 주유패스 공식 사이트 기준<br>
+    시설 운영은 날씨·임시휴관으로 바뀔 수 있으니 방문 전 꼭 확인하세요<br>
+    ⓒ 여행 인플루언서 니나픽
+  </footer>
+</div>
+
+<div class="sticky" id="sticky" hidden>
+  <div class="in">
+    <div class="txt" id="stickyTxt"></div>
+    <a id="stickyBuy" href="#" target="_blank" rel="noopener sponsored">클룩에서 보기</a>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   여기만 바꾸면 됩니다 (설정)
+   ============================================================ */
+const CONFIG = {
+  instagramHandle: "@_nina.pick",
+  instagramUrl: "https://www.instagram.com/_nina.pick/",
+  blogUrl: "https://blog.naver.com/cherrylove22",
+  klookUrl: "https://3ha.in/r/972143",                   // 클룩 주유패스 제휴 링크
+  checkedAt: "2026-12-02",
+  wonPerYen: 8.5,                                        // 환율 (100엔 = 850원) — 현장 결제 금액 환산용
+  metroFare: 240,                                        // 시내 지하철 1회 (엔)
+  ecoCard: { weekday: 820, weekend: 620 },               // 엔조이 에코카드 (엔)
+  klookWon: { day1: 28200, day2: 40300 },                // 클룩 판매가 (원, 비회원 기준)
+  officialYen: { day1: 3500, day2: 5000 },               // 공식가 (엔)
+};
+
+/*
+  주유패스 무료 시설 (공식 사이트 참고 정가, 엔)
+  rule 항목:
+    closedDow  : 정기 휴무 요일 (0=일 ... 6=토)
+    openDow    : 운영 요일만 지정할 때
+    openMonths : 운영 월만 지정할 때 (1~12)
+    closed     : 휴무 기간 ["MM-DD","MM-DD"] 매년 반복, 또는 ["YYYY-MM-DD","YYYY-MM-DD"] 특정 기간
+*/
+const SPOTS = [
+  { area: "오사카성", items: [
+    { id: "castle", name: "오사카성 천수각", yen: 1200, hot: true, memo: "마지막 입장 17:30", closed: [["12-28", "01-01"]] },
+    { id: "gozabune", name: "오사카성 고자부네 뱃놀이", yen: 1800, hot: true, memo: "마지막 출항 16:30 · 현장에서 편 지정권 교환", closed: [["12-28", "01-03"]] },
+    { id: "aqualiner", name: "아쿠아라이너 수상버스", yen: 2000, hot: true, memo: "1~2월 부정기 휴무 · 현장 창구에서 교환", closed: [["03-25", "04-10"]] },
+    { id: "miraiza", name: "가이요도 피규어 뮤지엄 미라이자", yen: 1000, memo: "부정기 휴무" },
+    { id: "history", name: "오사카 역사박물관 (상설전)", yen: 600, memo: "화요일 휴관 · 연말연시 휴관", closedDow: [2] },
+    { id: "nishinomaru", name: "니시노마루 정원", yen: 300, memo: "월요일 휴원 · 연말연시 휴원", closedDow: [1] },
+    { id: "sunset", name: "요리미치 선셋 크루즈", yen: 1600, memo: "9~10월 금·토만 운항", openMonths: [9, 10], openDow: [5, 6] },
+  ]},
+  { area: "우메다", items: [
+    { id: "skybldg", name: "우메다 공중정원 전망대", yen: 2000, hot: true, memo: "⚠️ 15:00까지 입장해야 무료 (이후엔 10% 할인만)" },
+    { id: "hepfive", name: "HEP FIVE 관람차", yen: 1000, hot: true, memo: "11:00~23:00" },
+    { id: "tenku", name: "천공미술관", yen: 1300, memo: "화요일 휴관", closedDow: [2] },
+    { id: "konjaku", name: "오사카 주택박물관 (콘자쿠칸)", yen: 600, memo: "2027년 1월 5일까지 임시 휴관", closed: [["2026-09-01", "2027-01-05"]] },
+    { id: "kigyouka", name: "오사카 기업가 뮤지엄", yen: 500, memo: "일·월·공휴일 휴관", closedDow: [0, 1] },
+  ]},
+  { area: "난바 · 도톤보리", items: [
+    { id: "tombori", name: "톤보리 리버크루즈", yen: 2000, hot: true, memo: "당일 현장에서 시간 지정권 교환 · 저녁 편은 일찍 마감", closed: [["07-13", "07-13"], ["07-24", "07-25"]] },
+    { id: "wonder", name: "도톤보리 원더크루즈", yen: 2000, hot: true, memo: "16:10부터 운항 · 웹 예약 우선", closed: [["07-13", "07-13"], ["07-24", "07-25"], ["12-29", "01-03"]] },
+    { id: "ukiyoe", name: "가미가타 우키요에관", yen: 700, memo: "월요일 휴관", closedDow: [1] },
+  ]},
+  { area: "텐노지 · 신세카이", items: [
+    { id: "tsutenkaku", name: "츠텐카쿠 전망대", yen: 1500, hot: true, memo: "현장에서 입장 시간 예약권 교환" },
+    { id: "slider", name: "츠텐카쿠 타워 슬라이더", yen: 1100, memo: "7~65세 · 키 120cm 이상 · 날씨에 따라 중단" },
+    { id: "divewalk", name: "츠텐카쿠 Dive&Walk", yen: 3000, memo: "9~65세 · 키 130cm 이상 · 치마·샌들 불가" },
+    { id: "zoo", name: "텐노지 동물원", yen: 800, memo: "월요일 휴원", closedDow: [1], closed: [["12-29", "01-01"]] },
+    { id: "shitennoji", name: "시텐노지", yen: 800, memo: "정원은 휴원일이 따로 있어요" },
+    { id: "zaza", name: "신세카이 ZAZA (대중연극)", yen: 1000, memo: "일본어 공연 · 부정기 휴무" },
+    { id: "keitakuen", name: "게이타쿠엔 정원", yen: 300, memo: "월요일 휴원", closedDow: [1], closed: [["12-29", "01-01"]] },
+    { id: "cityart", name: "오사카 시립미술관 (기획전시)", yen: 500, memo: "월요일 휴관 · 전시 교체 기간 휴관", closedDow: [1] },
+  ]},
+  { area: "베이 에어리어", items: [
+    { id: "santamaria", name: "산타마리아 데이 크루즈", yen: 2000, hot: true, memo: "11:00~16:00 매시 정각 출항", closed: [["12-31", "12-31"], ["01-12", "02-05"]] },
+    { id: "tempozan", name: "덴포잔 대관람차", yen: 1000, hot: true, memo: "부정기 휴무" },
+    { id: "twilight", name: "산타마리아 트와일라잇 크루즈", yen: 2300, memo: "4~10월 주말·공휴일만 운항", openMonths: [4, 5, 6, 7, 8, 9, 10], openDow: [0, 6] },
+    { id: "captain", name: "캡틴 라인 (왕복)", yen: 1700, memo: "USJ·가이유칸 휴무일엔 운휴" },
+    { id: "cosmo", name: "사키시마 코스모타워 전망대", yen: 1200, memo: "월요일 휴관", closedDow: [1], closed: [["01-01", "01-01"]] },
+    { id: "legoland", name: "레고랜드 디스커버리 센터", yen: 3300, memo: "패스로 무료인 날이 정해져 있음 · 공식 사이트 사전 예약 필수 · 어른끼리 입장 불가" },
+  ]},
+];
+
+/* ============================================================ */
+const $ = (id) => document.getElementById(id);
+const won = (n) => "₩" + Math.round(n).toLocaleString("ko-KR");
+const state = { days: 1, date: "", rides: 4, picked: new Set(), showAll: false };
+const DOW = ["일", "월", "화", "수", "목", "금", "토"];
+
+function fmt(d) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+function todayPlus(n) { const d = new Date(); d.setDate(d.getDate() + n); return fmt(d); }
+function addDays(iso, n) { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n); return fmt(d); }
+function dow(iso) { return new Date(iso + "T00:00:00").getDay(); }
+function isWeekend(iso) { const w = dow(iso); return w === 0 || w === 6; }
+
+function inRange(iso, [a, b]) {
+  if (a.length === 10) return iso >= a && iso <= b;            // 특정 기간
+  const md = iso.slice(5);
+  return a <= b ? (md >= a && md <= b) : (md >= a || md <= b);  // 매년 반복 (연말연시처럼 해를 넘기는 경우 포함)
+}
+function openOn(item, iso) {
+  const w = dow(iso), m = +iso.slice(5, 7);
+  if (item.closedDow && item.closedDow.includes(w)) return false;
+  if (item.openDow && !item.openDow.includes(w)) return false;
+  if (item.openMonths && !item.openMonths.includes(m)) return false;
+  if (item.closed && item.closed.some((r) => inRange(iso, r))) return false;
+  return true;
+}
+function tripDays() {
+  const out = [];
+  for (let i = 0; i < state.days; i++) out.push(addDays(state.date, i));
+  return out;
+}
+function availability(item) {
+  if (!state.date) return { ok: true };
+  const days = tripDays();
+  const open = days.filter((d) => openOn(item, d));
+  if (!open.length) return { ok: false };
+  if (state.days === 2 && open.length === 1) {
+    return { ok: true, only: `${open[0].slice(5).replace("-", "/")}(${DOW[dow(open[0])]})에만 이용 가능` };
+  }
+  return { ok: true };
+}
+
+/* ---------- render: spots ---------- */
+function renderSpots() {
+  const box = $("spots");
+  box.innerHTML = "";
+  SPOTS.forEach((group) => {
+    const items = group.items.filter((it) => state.showAll || it.hot || state.picked.has(it.id));
+    if (!items.length) return;
+    const area = document.createElement("div");
+    area.className = "area";
+    area.innerHTML = `<h3>${group.area}</h3>`;
+    items.forEach((it) => {
+      const av = availability(it);
+      if (!av.ok) state.picked.delete(it.id);
+      const on = state.picked.has(it.id);
+      const el = document.createElement("label");
+      el.className = "spot" + (on ? " on" : "") + (av.ok ? "" : " off");
+      const memo = !av.ok
+        ? `<small class="warn">선택한 날짜엔 운영하지 않아요</small>`
+        : (av.only ? `<small class="warn">${av.only}</small>` : "") + (it.memo ? `<small>${it.memo}</small>` : "");
+      el.innerHTML = `
+        <input type="checkbox" ${on ? "checked" : ""} ${av.ok ? "" : "disabled"}>
+        <span class="name">${it.name}${it.hot ? '<span class="hot">인기</span>' : ""}${memo}</span>
+        <span class="price">¥${it.yen.toLocaleString()}</span>`;
+      el.querySelector("input").addEventListener("change", (e) => {
+        e.target.checked ? state.picked.add(it.id) : state.picked.delete(it.id);
+        update();
+      });
+      area.appendChild(el);
+    });
+    box.appendChild(area);
+  });
+  $("moreBtn").textContent = state.showAll ? "인기 시설만 보기 ▴" : "덜 유명한 시설도 보기 ▾";
+}
+
+/* ---------- render: price ---------- */
+function renderPrices() {
+  const key = state.days === 1 ? "day1" : "day2";
+  $("priceTable").innerHTML = `
+    <tr><td>클룩 ${state.days}일권</td><td>${won(CONFIG.klookWon[key])}</td></tr>
+    <tr><td>공식가 (참고)</td><td>¥${CONFIG.officialYen[key].toLocaleString()}</td></tr>`;
+  $("priceNote").textContent = `클룩 가격은 ${CONFIG.checkedAt} 비회원 기준이에요. 쿠폰·환율에 따라 달라질 수 있어요.`;
+  $("buyMain").href = CONFIG.klookUrl;
+  $("buyMain").textContent = `클룩에서 ${state.days}일권 ${won(CONFIG.klookWon[key])}에 보기`;
+  $("stickyBuy").href = CONFIG.klookUrl;
+}
+
+/* ---------- calculation ---------- */
+function calc() {
+  const key = state.days === 1 ? "day1" : "day2";
+  const passWon = CONFIG.klookWon[key];
+  let spotsYen = 0;
+  SPOTS.forEach((g) => g.items.forEach((it) => { if (state.picked.has(it.id)) spotsYen += it.yen; }));
+  let transitYen = 0, ecoDays = 0;
+  for (let i = 0; i < state.days; i++) {
+    const d = state.date ? addDays(state.date, i) : null;
+    const eco = d && isWeekend(d) ? CONFIG.ecoCard.weekend : CONFIG.ecoCard.weekday;
+    const single = state.rides * CONFIG.metroFare;
+    if (eco < single) { transitYen += eco; ecoDays++; } else transitYen += single;
+  }
+  const separateWon = (spotsYen + transitYen) * CONFIG.wonPerYen;
+  return { passWon, spotsYen, transitYen, ecoDays, separateWon, diff: separateWon - passWon };
+}
+
+function update() {
+  renderSpots();
+  renderPrices();
+  const r = calc();
+  const box = $("result");
+  const count = state.picked.size;
+  $("ridesNum").textContent = state.rides + "번";
+
+  if (count === 0) {
+    box.className = "card result empty";
+    $("verdict").innerHTML = "가고 싶은 곳을 체크하면<br>바로 계산돼요";
+    $("detail").innerHTML = "";
+    $("sticky").hidden = true;
+    saveHash();
+    return;
+  }
+  const good = r.diff >= 0;
+  box.className = "card result " + (good ? "good" : "bad");
+  $("verdict").innerHTML = good
+    ? `주유패스가<br>${won(r.diff)} 이득이에요 🎉`
+    : `주유패스 사면<br>${won(-r.diff)} 손해예요`;
+
+  const pct = Math.min(100, (r.separateWon / r.passWon) * 100);
+  const transitLabel = r.ecoDays === state.days ? "지하철 1일권(에코카드)" : r.ecoDays > 0 ? "에코카드 + 1회권" : `1회권 ${state.rides}번`;
+  const tips = [];
+  if (!good) {
+    tips.push(r.ecoDays > 0
+      ? "지하철은 역에서 <b>엔조이 에코카드</b>(평일 ¥820, 주말·공휴일 ¥620)를 사는 게 나아요"
+      : "지하철은 <b>ICOCA 같은 교통카드</b>로 그때그때 찍는 게 나아요");
+    tips.push(`본전까지 시설 <b>${won(-r.diff)}</b>어치가 더 필요해요. 공중정원·크루즈처럼 ¥2,000짜리를 넣으면 금방 넘어요`);
+  } else {
+    tips.push("오사카성 천수각(마지막 입장 17:30), 고자부네(마지막 출항 16:30)처럼 일찍 끝나는 곳이 많아요. <b>아침 일찍</b> 시작하세요");
+  }
+  if (state.picked.has("skybldg")) tips.push("공중정원은 <b>15:00까지 입장</b>해야 무료예요. 야경 보러 늦게 가면 무료가 아니에요");
+  if (state.picked.has("tombori")) tips.push("톤보리 리버크루즈는 <b>당일 현장</b>에서 시간 지정권으로 바꿔요. 저녁 편은 빨리 마감돼요");
+  if (state.picked.has("wonder")) tips.push("원더크루즈는 16:10부터 운항해요. 웹 예약이 우선이에요");
+  if (state.picked.has("legoland")) tips.push("레고랜드는 패스로 무료인 날이 정해져 있고, 공식 사이트 사전 예약이 필요해요");
+  tips.push("USJ 입장과 JR(오사카 순환선 등)은 주유패스에 포함되지 않아요");
+
+  $("detail").innerHTML = `
+    <div class="compare">
+      <div><span>주유패스 ${state.days}일권</span><b>${won(r.passWon)}</b><span>클룩 기준</span></div>
+      <div><span>따로 사면</span><b>${won(r.separateWon)}</b><span>시설 ¥${r.spotsYen.toLocaleString()} + 교통 ¥${r.transitYen.toLocaleString()}</span></div>
+    </div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="barlabel">본전 달성률 ${Math.round((r.separateWon / r.passWon) * 100)}% · 체크한 시설 ${count}곳 · 교통은 ${transitLabel} 기준 · 100엔=${Math.round(CONFIG.wonPerYen * 100)}원 환산</div>
+    <ul class="tips">${tips.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+
+  $("sticky").hidden = false;
+  $("stickyTxt").innerHTML = good
+    ? `${won(r.diff)} 이득<small>주유패스 ${state.days}일권 ${won(r.passWon)}</small>`
+    : `${won(-r.diff)} 손해<small>시설을 더 넣거나 에코카드를 추천해요</small>`;
+  saveHash();
+}
+
+/* ---------- share via URL ---------- */
+function saveHash() {
+  const p = new URLSearchParams();
+  p.set("d", state.days);
+  if (state.date) p.set("t", state.date);
+  p.set("r", state.rides);
+  if (state.picked.size) p.set("s", [...state.picked].join(","));
+  history.replaceState(null, "", "#" + p.toString());
+}
+function loadHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  if (p.get("d") === "2") state.days = 2;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(p.get("t") || "")) state.date = p.get("t");
+  if (p.get("r")) state.rides = Math.max(0, Math.min(10, +p.get("r") || 4));
+  const valid = new Set(SPOTS.flatMap((g) => g.items.map((it) => it.id)));
+  (p.get("s") || "").split(",").filter((id) => valid.has(id)).forEach((id) => state.picked.add(id));
+}
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ---------- events ---------- */
+function updateDayTag() {
+  if (!state.date) { $("dayTag").textContent = ""; return; }
+  const tags = tripDays().map((d) => `${d.slice(5).replace("-", "/")}(${DOW[dow(d)]}) ${isWeekend(d) ? "주말" : "평일"}`);
+  $("dayTag").textContent = tags.join(" · ") + " · 주말·공휴일엔 지하철 1일권이 ¥620으로 더 싸요";
+}
+document.querySelectorAll("#daysSeg button").forEach((b) => b.addEventListener("click", () => {
+  state.days = +b.dataset.days;
+  document.querySelectorAll("#daysSeg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  updateDayTag(); update();
+}));
+$("date").addEventListener("change", (e) => { state.date = e.target.value; updateDayTag(); update(); });
+$("ridesMinus").addEventListener("click", () => { state.rides = Math.max(0, state.rides - 1); update(); });
+$("ridesPlus").addEventListener("click", () => { state.rides = Math.min(10, state.rides + 1); update(); });
+$("moreBtn").addEventListener("click", () => { state.showAll = !state.showAll; update(); });
+$("shareBtn").addEventListener("click", async () => {
+  const r = calc();
+  const text = state.picked.size
+    ? `내 오사카 일정으로 계산해 보니 주유패스가 ${r.diff >= 0 ? won(r.diff) + " 이득" : won(-r.diff) + " 손해"}래! 너도 계산해 봐 (니나픽 계산기)`
+    : "오사카 주유패스 사면 이득인지 10초 만에 계산해 주는 니나픽 계산기";
+  try {
+    if (navigator.share) await navigator.share({ title: document.title, text, url: location.href });
+    else { await navigator.clipboard.writeText(text + "\n" + location.href); toast("링크를 복사했어요"); }
+  } catch (_) {}
+});
+
+/* ---------- init ---------- */
+$("followHandle").textContent = CONFIG.instagramHandle;
+$("followBtn").href = CONFIG.instagramUrl;
+$("blogBtn").href = CONFIG.blogUrl;
+$("checkedAt").textContent = CONFIG.checkedAt;
+loadHash();
+if (!state.date) state.date = todayPlus(30);
+$("date").value = state.date;
+document.querySelectorAll("#daysSeg button").forEach((x) => x.setAttribute("aria-pressed", +x.dataset.days === state.days));
+updateDayTag();
+update();
+</script>
+</body>
+</html>
