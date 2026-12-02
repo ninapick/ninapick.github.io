@@ -31,7 +31,8 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
-  .disclosure { text-align: center; font-size: 11px; color: var(--muted); padding: 8px 16px 0; }
+  .disclosure { max-width: 520px; margin: 12px auto 0; padding: 0 16px; }
+  .disclosure p { margin: 0; background: #fff3cd; border: 1px solid #f0c75e; color: #6b4a00; border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 700; line-height: 1.45; text-align: center; }
   .wrap { max-width: 520px; margin: 0 auto; padding: 8px 16px 140px; }
   header { text-align: center; padding: 12px 0 8px; }
   .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
@@ -107,7 +108,7 @@
 </style>
 </head>
 <body>
-<div class="disclosure">아래 링크를 통해 클릭시 수수료를 받습니다</div>
+<div class="disclosure"><p>[광고] 제휴 링크가 포함된 페이지예요<br>아래 링크를 통해 클릭시 수수료를 받습니다</p></div>
 <div class="wrap">
   <header>
     <span class="eyebrow">오사카 주유패스 편</span>
@@ -184,6 +185,7 @@
   <footer>
     정보 확인일 <span id="checkedAt"></span> · 시설 정가·운영 정보는 오사카 주유패스 공식 사이트 기준<br>
     시설 운영은 날씨·임시휴관으로 바뀔 수 있으니 방문 전 꼭 확인하세요<br>
+    이 계산기는 오사카 주유패스 공식 서비스가 아니며, 니나픽이 개인적으로 만든 참고용 도구예요<br>
     ⓒ 여행 인플루언서 니나픽
   </footer>
 </div>
@@ -228,38 +230,38 @@ const SPOTS = [
     { id: "gozabune", name: "오사카성 고자부네 뱃놀이", yen: 1800, hot: true, memo: "마지막 출항 16:30 · 현장에서 편 지정권 교환", closed: [["12-28", "01-03"]] },
     { id: "aqualiner", name: "아쿠아라이너 수상버스", yen: 2000, hot: true, memo: "1~2월 부정기 휴무 · 현장 창구에서 교환", closed: [["03-25", "04-10"]] },
     { id: "miraiza", name: "가이요도 피규어 뮤지엄 미라이자", yen: 1000, memo: "부정기 휴무" },
-    { id: "history", name: "오사카 역사박물관 (상설전)", yen: 600, memo: "화요일 휴관 · 연말연시 휴관", closedDow: [2] },
-    { id: "nishinomaru", name: "니시노마루 정원", yen: 300, memo: "월요일 휴원 · 연말연시 휴원", closedDow: [1] },
+    { id: "history", name: "오사카 역사박물관 (상설전)", yen: 600, memo: "화요일 휴관 · 연말연시 휴관", closedDow: [2], shift: true },
+    { id: "nishinomaru", name: "니시노마루 정원", yen: 300, memo: "월요일 휴원 · 연말연시 휴원", closedDow: [1], shift: true },
     { id: "sunset", name: "요리미치 선셋 크루즈", yen: 1600, memo: "9~10월 금·토만 운항", openMonths: [9, 10], openDow: [5, 6] },
   ]},
   { area: "우메다", items: [
     { id: "skybldg", name: "우메다 공중정원 전망대", yen: 2000, hot: true, memo: "⚠️ 15:00까지 입장해야 무료 (이후엔 10% 할인만)" },
     { id: "hepfive", name: "HEP FIVE 관람차", yen: 1000, hot: true, memo: "11:00~23:00" },
-    { id: "tenku", name: "천공미술관", yen: 1300, memo: "화요일 휴관", closedDow: [2] },
+    { id: "tenku", name: "천공미술관", yen: 1300, memo: "화요일 휴관", closedDow: [2], shift: true },
     { id: "konjaku", name: "오사카 주택박물관 (콘자쿠칸)", yen: 600, memo: "2027년 1월 5일까지 임시 휴관", closed: [["2026-09-01", "2027-01-05"]] },
-    { id: "kigyouka", name: "오사카 기업가 뮤지엄", yen: 500, memo: "일·월·공휴일 휴관", closedDow: [0, 1] },
+    { id: "kigyouka", name: "오사카 기업가 뮤지엄", yen: 500, memo: "일·월·공휴일 휴관", closedDow: [0, 1], closedHoliday: true },
   ]},
   { area: "난바 · 도톤보리", items: [
     { id: "tombori", name: "톤보리 리버크루즈", yen: 2000, hot: true, memo: "당일 현장에서 시간 지정권 교환 · 저녁 편은 일찍 마감", closed: [["07-13", "07-13"], ["07-24", "07-25"]] },
     { id: "wonder", name: "도톤보리 원더크루즈", yen: 2000, hot: true, memo: "16:10부터 운항 · 웹 예약 우선", closed: [["07-13", "07-13"], ["07-24", "07-25"], ["12-29", "01-03"]] },
-    { id: "ukiyoe", name: "가미가타 우키요에관", yen: 700, memo: "월요일 휴관", closedDow: [1] },
+    { id: "ukiyoe", name: "가미가타 우키요에관", yen: 700, memo: "월요일 휴관", closedDow: [1], shift: true },
   ]},
   { area: "텐노지 · 신세카이", items: [
     { id: "tsutenkaku", name: "츠텐카쿠 전망대", yen: 1500, hot: true, memo: "현장에서 입장 시간 예약권 교환" },
     { id: "slider", name: "츠텐카쿠 타워 슬라이더", yen: 1100, memo: "7~65세 · 키 120cm 이상 · 날씨에 따라 중단" },
     { id: "divewalk", name: "츠텐카쿠 Dive&Walk", yen: 3000, memo: "9~65세 · 키 130cm 이상 · 치마·샌들 불가" },
-    { id: "zoo", name: "텐노지 동물원", yen: 800, memo: "월요일 휴원", closedDow: [1], closed: [["12-29", "01-01"]] },
+    { id: "zoo", name: "텐노지 동물원", yen: 800, memo: "월요일 휴원", closedDow: [1], shift: true, closed: [["12-29", "01-01"]] },
     { id: "shitennoji", name: "시텐노지", yen: 800, memo: "정원은 휴원일이 따로 있어요" },
     { id: "zaza", name: "신세카이 ZAZA (대중연극)", yen: 1000, memo: "일본어 공연 · 부정기 휴무" },
-    { id: "keitakuen", name: "게이타쿠엔 정원", yen: 300, memo: "월요일 휴원", closedDow: [1], closed: [["12-29", "01-01"]] },
-    { id: "cityart", name: "오사카 시립미술관 (기획전시)", yen: 500, memo: "월요일 휴관 · 전시 교체 기간 휴관", closedDow: [1] },
+    { id: "keitakuen", name: "게이타쿠엔 정원", yen: 300, memo: "월요일 휴원", closedDow: [1], shift: true, closed: [["12-29", "01-01"]] },
+    { id: "cityart", name: "오사카 시립미술관 (기획전시)", yen: 500, memo: "월요일 휴관 · 전시 교체 기간 휴관", closedDow: [1], shift: true },
   ]},
   { area: "베이 에어리어", items: [
     { id: "santamaria", name: "산타마리아 데이 크루즈", yen: 2000, hot: true, memo: "11:00~16:00 매시 정각 출항", closed: [["12-31", "12-31"], ["01-12", "02-05"]] },
     { id: "tempozan", name: "덴포잔 대관람차", yen: 1000, hot: true, memo: "부정기 휴무" },
-    { id: "twilight", name: "산타마리아 트와일라잇 크루즈", yen: 2300, memo: "4~10월 주말·공휴일만 운항", openMonths: [4, 5, 6, 7, 8, 9, 10], openDow: [0, 6] },
+    { id: "twilight", name: "산타마리아 트와일라잇 크루즈", yen: 2300, memo: "4~10월 주말·공휴일만 운항", openMonths: [4, 5, 6, 7, 8, 9, 10], openDow: [0, 6], openOnHoliday: true },
     { id: "captain", name: "캡틴 라인 (왕복)", yen: 1700, memo: "USJ·가이유칸 휴무일엔 운휴" },
-    { id: "cosmo", name: "사키시마 코스모타워 전망대", yen: 1200, memo: "월요일 휴관", closedDow: [1], closed: [["01-01", "01-01"]] },
+    { id: "cosmo", name: "사키시마 코스모타워 전망대", yen: 1200, memo: "월요일 휴관", closedDow: [1], shift: true, closed: [["01-01", "01-01"]] },
     { id: "legoland", name: "레고랜드 디스커버리 센터", yen: 3300, memo: "패스로 무료인 날이 정해져 있음 · 공식 사이트 사전 예약 필수 · 어른끼리 입장 불가" },
   ]},
 ];
@@ -276,8 +278,18 @@ function fmt(d) {
 }
 function todayPlus(n) { const d = new Date(); d.setDate(d.getDate() + n); return fmt(d); }
 function addDays(iso, n) { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n); return fmt(d); }
+/* 일본 공휴일 (내각부 발표 기준). 해가 바뀌면 다음 해 목록을 추가하세요. */
+const JP_HOLIDAYS = {
+  "2027-01-01": "설날", "2027-01-11": "성인의 날", "2027-02-11": "건국기념일",
+  "2027-02-23": "천황탄생일", "2027-03-21": "춘분의 날", "2027-03-22": "대체휴일",
+  "2027-04-29": "쇼와의 날", "2027-05-03": "헌법기념일", "2027-05-04": "녹색의 날",
+  "2027-05-05": "어린이날", "2027-07-19": "바다의 날", "2027-08-11": "산의 날",
+  "2027-09-20": "경로의 날", "2027-09-23": "추분의 날", "2027-10-11": "스포츠의 날",
+  "2027-11-03": "문화의 날", "2027-11-23": "근로감사의 날",
+};
 function dow(iso) { return new Date(iso + "T00:00:00").getDay(); }
-function isWeekend(iso) { const w = dow(iso); return w === 0 || w === 6; }
+function isHoliday(iso) { return !!JP_HOLIDAYS[iso]; }
+function isWeekend(iso) { const w = dow(iso); return w === 0 || w === 6 || isHoliday(iso); } // 토·일·공휴일
 
 function inRange(iso, [a, b]) {
   if (a.length === 10) return iso >= a && iso <= b;            // 특정 기간
@@ -285,9 +297,20 @@ function inRange(iso, [a, b]) {
   return a <= b ? (md >= a && md <= b) : (md >= a || md <= b);  // 매년 반복 (연말연시처럼 해를 넘기는 경우 포함)
 }
 function openOn(item, iso) {
-  const w = dow(iso), m = +iso.slice(5, 7);
-  if (item.closedDow && item.closedDow.includes(w)) return false;
-  if (item.openDow && !item.openDow.includes(w)) return false;
+  const w = dow(iso), m = +iso.slice(5, 7), hol = isHoliday(iso);
+  if (hol && item.closedHoliday) return false;
+  if (item.closedDow) {
+    // 정기 휴무일이 공휴일이면 문을 열고, 그 다음 평일에 쉬는 시설 (shift)
+    if (item.closedDow.includes(w) && !(hol && item.shift)) return false;
+    if (item.shift && !hol) {
+      let p = addDays(iso, -1);
+      while (isHoliday(p)) {
+        if (item.closedDow.includes(dow(p))) return false;
+        p = addDays(p, -1);
+      }
+    }
+  }
+  if (item.openDow && !item.openDow.includes(w) && !(hol && item.openOnHoliday)) return false;
   if (item.openMonths && !item.openMonths.includes(m)) return false;
   if (item.closed && item.closed.some((r) => inRange(iso, r))) return false;
   return true;
@@ -451,7 +474,7 @@ function toast(msg) {
 /* ---------- events ---------- */
 function updateDayTag() {
   if (!state.date) { $("dayTag").textContent = ""; return; }
-  const tags = tripDays().map((d) => `${d.slice(5).replace("-", "/")}(${DOW[dow(d)]}) ${isWeekend(d) ? "주말" : "평일"}`);
+  const tags = tripDays().map((d) => `${d.slice(5).replace("-", "/")}(${DOW[dow(d)]}) ${isHoliday(d) ? "일본 공휴일·" + JP_HOLIDAYS[d] : isWeekend(d) ? "주말" : "평일"}`);
   $("dayTag").textContent = tags.join(" · ") + " · 주말·공휴일엔 지하철 1일권이 ¥620으로 더 싸요";
 }
 document.querySelectorAll("#daysSeg button").forEach((b) => b.addEventListener("click", () => {
