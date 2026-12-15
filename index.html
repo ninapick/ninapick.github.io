@@ -245,7 +245,7 @@ const SPOTS = [
   ]},
   { area: "난바 · 도톤보리", items: [
     { id: "tombori", name: "톤보리 리버크루즈", yen: 2000, hot: true, memo: "당일 현장에서 시간 지정권 교환 · 저녁 편은 일찍 마감", closed: [["07-13", "07-13"], ["07-24", "07-25"]] },
-    { id: "wonder", name: "도톤보리 원더크루즈", yen: 2000, hot: true, memo: "16:10부터 운항 · 웹 예약 우선", closed: [["07-13", "07-13"], ["07-24", "07-25"], ["12-29", "01-03"]] },
+    { id: "wonder", name: "도톤보리 원더크루즈", yen: 2000, hot: true, memo: "주유패스 이용 16:10~21:30 · 웹 예약 우선 · 2027/1/4~1/6 전편 운휴", closed: [["2027-01-04", "2027-01-06"]] },
     { id: "ukiyoe", name: "가미가타 우키요에관", yen: 700, memo: "월요일 휴관", closedDow: [1], shift: true },
   ]},
   { area: "텐노지 · 신세카이", items: [
@@ -431,7 +431,7 @@ function update() {
   }
   if (state.picked.has("skybldg")) tips.push("공중정원은 <b>15:00까지 입장</b>해야 무료예요. 야경 보러 늦게 가면 무료가 아니에요");
   if (state.picked.has("tombori")) tips.push("톤보리 리버크루즈는 <b>당일 현장</b>에서 시간 지정권으로 바꿔요. 저녁 편은 빨리 마감돼요");
-  if (state.picked.has("wonder")) tips.push("원더크루즈는 16:10부터 운항해요. 웹 예약이 우선이에요");
+  if (state.picked.has("wonder")) tips.push("원더크루즈는 주유패스로 16:10~21:30 편을 탈 수 있어요. 웹 예약이 우선이고, 날씨·수위에 따라 운휴할 수 있으니 공식 홈페이지를 확인하세요");
   if (state.picked.has("legoland")) tips.push("레고랜드는 패스로 무료인 날이 정해져 있고, 공식 사이트 사전 예약이 필요해요");
   tips.push("USJ 입장과 JR(오사카 순환선 등)은 주유패스에 포함되지 않아요");
 
