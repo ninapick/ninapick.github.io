@@ -230,21 +230,21 @@ const SPOTS = [
   { area: "오사카성", items: [
     { id: "castle", name: "오사카성 천수각", yen: 1200, hot: true, memo: "마지막 입장 17:30", closed: [["12-28", "01-01"]] },
     { id: "gozabune", name: "오사카성 고자부네 뱃놀이", yen: 1800, hot: true, memo: "마지막 출항 16:30 · 현장에서 편 지정권 교환", closed: [["12-28", "01-03"]] },
-    { id: "aqualiner", name: "아쿠아라이너 수상버스", yen: 2000, hot: true, memo: "1~2월 부정기 휴무 · 현장 창구에서 교환", closed: [["03-25", "04-10"]] },
-    { id: "miraiza", name: "가이요도 피규어 뮤지엄 미라이자", yen: 1000, memo: "부정기 휴무" },
-    { id: "history", name: "오사카 역사박물관 (상설전)", yen: 600, memo: "화요일 휴관 · 연말연시 휴관", closedDow: [2], shift: true },
-    { id: "nishinomaru", name: "니시노마루 정원", yen: 300, memo: "월요일 휴원 · 연말연시 휴원", closedDow: [1], shift: true },
+    { id: "aqualiner", name: "아쿠아라이너 수상버스", yen: 2000, hot: true, memo: "1~2월 부정기 휴무 · 벚꽃 시즌(3/25~4/10) 패스 불가 · 7/25 오후 운휴 · 현장 창구에서 교환", closed: [["03-25", "04-10"]] },
+    { id: "miraiza", name: "가이요도 피규어 뮤지엄 미라이자", yen: 1000, memo: "부정기 휴무 · 연말연시 정상 영업" },
+    { id: "history", name: "오사카 역사박물관 (상설전)", yen: 600, memo: "화요일 휴관 · 연말연시(12/28~1/4) 휴관", closedDow: [2], shift: true, closed: [["12-28", "01-04"]] },
+    { id: "nishinomaru", name: "니시노마루 정원", yen: 300, memo: "월요일 휴원 · 연말연시 휴원(날짜는 공식 홈페이지 확인)", closedDow: [1], shift: true },
     { id: "sunset", name: "요리미치 선셋 크루즈", yen: 1600, memo: "9~10월 금·토만 운항", openMonths: [9, 10], openDow: [5, 6] },
   ]},
   { area: "우메다", items: [
     { id: "skybldg", name: "우메다 공중정원 전망대", yen: 2000, hot: true, memo: "⚠️ 15:00까지 입장해야 무료 (이후엔 10% 할인만)" },
     { id: "hepfive", name: "HEP FIVE 관람차", yen: 1000, hot: true, memo: "11:00~23:00" },
-    { id: "tenku", name: "천공미술관", yen: 1300, memo: "화요일 휴관", closedDow: [2], shift: true },
-    { id: "konjaku", name: "오사카 주택박물관 (콘자쿠칸)", yen: 600, memo: "2027년 1월 5일까지 임시 휴관", closed: [["2026-09-01", "2027-01-05"]] },
+    { id: "tenku", name: "천공미술관", yen: 1300, memo: "화요일 휴관 · 2026/12/31~2027/1/5 연말연시 휴관", closedDow: [2], shift: true, closed: [["2026-12-31", "2027-01-05"]], specialOpen: ["2026-12-29"] },
+    { id: "konjaku", name: "오사카 주택박물관 (콘자쿠칸)", yen: 600, memo: "2027년 1월 5일까지 임시 휴관 · 화요일 휴관", closedDow: [2], holidayOpen: true, closed: [["2026-09-01", "2027-01-05"], ["12-29", "01-03"]] },
     { id: "kigyouka", name: "오사카 기업가 뮤지엄", yen: 500, memo: "일·월·공휴일 휴관", closedDow: [0, 1], closedHoliday: true },
   ]},
   { area: "난바 · 도톤보리", items: [
-    { id: "tombori", name: "톤보리 리버크루즈", yen: 2000, hot: true, memo: "당일 현장에서 시간 지정권 교환 · 저녁 편은 일찍 마감", closed: [["07-13", "07-13"], ["07-24", "07-25"]] },
+    { id: "tombori", name: "톤보리 리버크루즈", yen: 2000, hot: true, memo: "당일 현장에서 시간 지정권 교환 · 저녁 편은 일찍 마감 · 연말연시도 운항" },
     { id: "wonder", name: "도톤보리 원더크루즈", yen: 2000, hot: true, memo: "주유패스 이용 16:10~21:30 · 웹 예약 우선 · 2027/1/4~1/6 전편 운휴", closed: [["2027-01-04", "2027-01-06"]] },
     { id: "ukiyoe", name: "가미가타 우키요에관", yen: 700, memo: "월요일 휴관", closedDow: [1], shift: true },
   ]},
@@ -255,16 +255,24 @@ const SPOTS = [
     { id: "zoo", name: "텐노지 동물원", yen: 800, memo: "월요일 휴원", closedDow: [1], shift: true, closed: [["12-29", "01-01"]] },
     { id: "shitennoji", name: "시텐노지", yen: 800, memo: "정원은 휴원일이 따로 있어요" },
     { id: "zaza", name: "신세카이 ZAZA (대중연극)", yen: 1000, memo: "일본어 공연 · 부정기 휴무" },
-    { id: "keitakuen", name: "게이타쿠엔 정원", yen: 300, memo: "월요일 휴원", closedDow: [1], shift: true, closed: [["12-29", "01-01"]] },
-    { id: "cityart", name: "오사카 시립미술관 (기획전시)", yen: 500, memo: "월요일 휴관 · 전시 교체 기간 휴관", closedDow: [1], shift: true },
+    { id: "keitakuen", name: "게이타쿠엔 정원", yen: 300, memo: "월요일 휴원 · 연말연시(12/28~1/1) 휴원", closedDow: [1], shift: true, closed: [["12-28", "01-01"]] },
+    { id: "cityart", name: "오사카 시립미술관 (기획전시)", yen: 500, memo: "월요일 휴관 · 연말연시(12/28~1/4) 휴관 · 2026/12/21~2027/1/8 기획전 없음", closedDow: [1], shift: true, closed: [["12-28", "01-04"], ["2026-12-21", "2027-01-08"]] },
   ]},
   { area: "베이 에어리어", items: [
     { id: "santamaria", name: "산타마리아 데이 크루즈", yen: 2000, hot: true, memo: "11:00~16:00 매시 정각 출항", closed: [["12-31", "12-31"], ["01-12", "02-05"]] },
     { id: "tempozan", name: "덴포잔 대관람차", yen: 1000, hot: true, memo: "부정기 휴무" },
     { id: "twilight", name: "산타마리아 트와일라잇 크루즈", yen: 2300, memo: "4~10월 주말·공휴일만 운항", openMonths: [4, 5, 6, 7, 8, 9, 10], openDow: [0, 6], openOnHoliday: true },
-    { id: "captain", name: "캡틴 라인 (왕복)", yen: 1700, memo: "USJ·가이유칸 휴무일엔 운휴" },
-    { id: "cosmo", name: "사키시마 코스모타워 전망대", yen: 1200, memo: "월요일 휴관", closedDow: [1], shift: true, closed: [["01-01", "01-01"]] },
-    { id: "legoland", name: "레고랜드 디스커버리 센터", yen: 3300, memo: "패스로 무료인 날이 정해져 있음 · 공식 사이트 사전 예약 필수 · 어른끼리 입장 불가" },
+    { id: "captain", name: "캡틴 라인 (왕복)", yen: 1700, memo: "USJ·가이유칸 휴무일엔 운휴 · 2027/1/13~14 전편 운휴", closed: [["2027-01-13", "2027-01-14"]] },
+    { id: "cosmo", name: "사키시마 코스모타워 전망대", yen: 1200, memo: "월요일 휴관 · 1/1·6/6 특별영업으로 패스 불가", closedDow: [1], shift: true, closed: [["01-01", "01-01"], ["06-06", "06-06"]] },
+    { id: "legoland", name: "레고랜드 디스커버리 센터", yen: 3300, memo: "패스로 무료인 날만 선택돼요 (일부 날짜는 14시 이후) · 공식 사이트 사전 예약 필수 · 어른끼리 입장 불가",
+      passDates: { until: "2027-02-28", dates: [
+        "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11",
+        "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18",
+        "2027-01-07", "2027-01-08", "2027-01-12", "2027-01-15", "2027-01-18", "2027-01-19", "2027-01-20", "2027-01-21", "2027-01-22",
+        "2027-01-25", "2027-01-26", "2027-01-27", "2027-01-28", "2027-01-29",
+        "2027-02-01", "2027-02-02", "2027-02-03", "2027-02-04", "2027-02-05", "2027-02-08", "2027-02-09", "2027-02-10", "2027-02-12",
+        "2027-02-15", "2027-02-16", "2027-02-17", "2027-02-18", "2027-02-19", "2027-02-22", "2027-02-24", "2027-02-25", "2027-02-26",
+      ] } },
   ]},
 ];
 
@@ -300,10 +308,13 @@ function inRange(iso, [a, b]) {
 }
 function openOn(item, iso) {
   const w = dow(iso), m = +iso.slice(5, 7), hol = isHoliday(iso);
+  if (item.specialOpen && item.specialOpen.includes(iso)) return true;   // 특별 개관일
+  if (item.passDates && iso <= item.passDates.until && !item.passDates.dates.includes(iso)) return false; // 패스 사용 가능일이 정해진 기간
   if (hol && item.closedHoliday) return false;
   if (item.closedDow) {
     // 정기 휴무일이 공휴일이면 문을 열고, 그 다음 평일에 쉬는 시설 (shift)
-    if (item.closedDow.includes(w) && !(hol && item.shift)) return false;
+    // holidayOpen: 공휴일이면 문을 열지만 다음 날 대신 쉬지는 않는 시설
+    if (item.closedDow.includes(w) && !(hol && (item.shift || item.holidayOpen))) return false;
     if (item.shift && !hol) {
       let p = addDays(iso, -1);
       while (isHoliday(p)) {
